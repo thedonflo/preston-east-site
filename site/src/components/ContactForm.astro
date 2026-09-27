@@ -14,7 +14,7 @@ const {
   source = 'Contact',
 } = Astro.props;
 
-const labelMap: Record<string, { label: string; type: string; placeholder?: string; required?: boolean }> = {
+const labelMap: Record<string, { label: string; type: 'text' | 'email' | 'tel' | 'textarea'; placeholder?: string; required?: boolean }> = {
   name: { label: 'Full name', type: 'text', placeholder: 'Jane Doe', required: true },
   email: { label: 'Work email', type: 'email', placeholder: 'jane@company.com', required: true },
   phone: { label: 'Phone', type: 'tel', placeholder: '(443) 555-0100' },

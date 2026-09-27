@@ -8,7 +8,7 @@ interface Props {
 const { label, title, emphasis, subtitle } = Astro.props;
 const emphasisIndex = emphasis ? title.indexOf(emphasis) : -1;
 const before = emphasisIndex >= 0 ? title.slice(0, emphasisIndex) : title;
-const after = emphasisIndex >= 0 ? title.slice(emphasisIndex + emphasis.length) : '';
+const after = emphasis && emphasisIndex >= 0 ? title.slice(emphasisIndex + emphasis.length) : '';
 ---
 <section class="relative overflow-hidden border-b border-border">
   <div class="absolute inset-0 -z-10">
