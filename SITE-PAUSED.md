@@ -20,7 +20,15 @@ gone for good. A 301 is hard to undo because browsers and Google remember it.
 | Any path, e.g. `/`, `/services`, `/pricing`, `/robots.txt` | `307` → `https://prestonsolutionsllc.com/` (path dropped on purpose: the old paths don't exist on the new site) |
 | `POST /api/contact` | also redirected, so the contact form and GHL chat widget can't create new leads |
 
+`www.prestoneastsolutions.com/*` first hits Vercel's domain-level `308 → apex`
+(set up at the 2026-06-20 DNS cutover, separate from this pause), then the 307 above.
+Leave it. It only canonicalizes www to the bare domain.
+
 All site code is still in the repo, unchanged. Only the redirect sits on top.
+
+**Verified live 2026-11-28** (commit `e7e580a`): `/`, `/services`, `/pricing`,
+`/robots.txt` → `307 location: https://prestonsolutionsllc.com/`; `POST /api/contact` → 307;
+following the redirect lands on `200 https://prestonsolutionsllc.com/`.
 
 ## Where it lives now (Vercel)
 
