@@ -14,3 +14,6 @@ PROGRESS_TRACKER.md
 # Claude Code local settings + project hooks
 .claude/
 
+
+# GHL customer-data backups — never commit
+backups/
